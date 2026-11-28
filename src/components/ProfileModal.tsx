@@ -6,6 +6,7 @@ import {
   Calendar,
   Camera,
   FolderKanban,
+  ExternalLink,
   Github,
   Globe,
   ImagePlus,
@@ -128,7 +129,10 @@ export function ProfileModal({ isOpen, profile, onClose, onSaved, onSignOut }: P
       })
       .eq("id", profile.id);
     setSaving(false);
-    if (error) { toast.error(error.message); return; }
+    if (error) {
+      toast.error(error.code === "23505" ? "That username is already taken" : error.message);
+      return;
+    }
     toast.success("Profile updated");
     onSaved();
     setTab("overview");
@@ -173,7 +177,12 @@ export function ProfileModal({ isOpen, profile, onClose, onSaved, onSignOut }: P
                 </button>
                 <input ref={avatarInput} type="file" accept="image/*" hidden onChange={(e) => void pickImage(e.target.files?.[0], "photo_url")} />
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+                {profile.username && (
+                  <a href={`/u/${encodeURIComponent(profile.username)}`} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-md border border-input bg-background px-3 text-xs font-medium hover:bg-accent">
+                    <ExternalLink className="size-3.5" /> Public profile
+                  </a>
+                )}
                 <Button type="button" variant={tab === "edit" ? "default" : "outline"} size="sm" onClick={() => setTab(tab === "edit" ? "overview" : "edit")}>
                   {tab === "edit" ? "View profile" : "Edit profile"}
                 </Button>

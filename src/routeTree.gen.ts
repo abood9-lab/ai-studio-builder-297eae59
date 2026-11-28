@@ -11,12 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as AdminStorageRouteImport } from './routes/admin.storage'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiEnhancerRouteImport } from './routes/api/enhancer'
 import { Route as ApiModelsRouteImport } from './routes/api/models'
 import { Route as ChatIndexRouteImport } from './routes/chat.index'
 import { Route as ChatIdRouteImport } from './routes/chat.$id'
+import { Route as ProjectProjectIdRouteImport } from './routes/project.$projectId'
+import { Route as UUsernameRouteImport } from './routes/u.$username'
 import { Route as ApiAdminStorageRouteImport } from './routes/api/admin/storage'
 import { Route as ApiPublicCloudProjectIdRouteImport } from './routes/api/public/cloud.$projectId'
 import { Route as ApiPublicSupabaseOauthReturnRouteImport } from './routes/api/public/supabase-oauth.return'
@@ -29,6 +32,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminStorageRoute = AdminStorageRouteImport.update({
@@ -61,6 +69,16 @@ const ChatIdRoute = ChatIdRouteImport.update({
   path: '/chat/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectProjectIdRoute = ProjectProjectIdRouteImport.update({
+  id: '/project/$projectId',
+  path: '/project/$projectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UUsernameRoute = UUsernameRouteImport.update({
+  id: '/u/$username',
+  path: '/u/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminStorageRoute = ApiAdminStorageRouteImport.update({
   id: '/api/admin/storage',
   path: '/api/admin/storage',
@@ -81,11 +99,14 @@ const ApiPublicSupabaseOauthReturnRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/explore': typeof ExploreRoute
   '/admin/storage': typeof AdminStorageRoute
   '/api/chat': typeof ApiChatRoute
   '/api/enhancer': typeof ApiEnhancerRoute
   '/api/models': typeof ApiModelsRoute
   '/chat/$id': typeof ChatIdRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
+  '/u/$username': typeof UUsernameRoute
   '/chat/': typeof ChatIndexRoute
   '/api/admin/storage': typeof ApiAdminStorageRoute
   '/api/public/cloud/$projectId': typeof ApiPublicCloudProjectIdRoute
@@ -94,11 +115,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/explore': typeof ExploreRoute
   '/admin/storage': typeof AdminStorageRoute
   '/api/chat': typeof ApiChatRoute
   '/api/enhancer': typeof ApiEnhancerRoute
   '/api/models': typeof ApiModelsRoute
   '/chat/$id': typeof ChatIdRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
+  '/u/$username': typeof UUsernameRoute
   '/chat': typeof ChatIndexRoute
   '/api/admin/storage': typeof ApiAdminStorageRoute
   '/api/public/cloud/$projectId': typeof ApiPublicCloudProjectIdRoute
@@ -108,11 +132,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/explore': typeof ExploreRoute
   '/admin/storage': typeof AdminStorageRoute
   '/api/chat': typeof ApiChatRoute
   '/api/enhancer': typeof ApiEnhancerRoute
   '/api/models': typeof ApiModelsRoute
   '/chat/$id': typeof ChatIdRoute
+  '/project/$projectId': typeof ProjectProjectIdRoute
+  '/u/$username': typeof UUsernameRoute
   '/chat/': typeof ChatIndexRoute
   '/api/admin/storage': typeof ApiAdminStorageRoute
   '/api/public/cloud/$projectId': typeof ApiPublicCloudProjectIdRoute
@@ -123,11 +150,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/explore'
     | '/admin/storage'
     | '/api/chat'
     | '/api/enhancer'
     | '/api/models'
     | '/chat/$id'
+    | '/project/$projectId'
+    | '/u/$username'
     | '/chat/'
     | '/api/admin/storage'
     | '/api/public/cloud/$projectId'
@@ -136,11 +166,14 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/explore'
     | '/admin/storage'
     | '/api/chat'
     | '/api/enhancer'
     | '/api/models'
     | '/chat/$id'
+    | '/project/$projectId'
+    | '/u/$username'
     | '/chat'
     | '/api/admin/storage'
     | '/api/public/cloud/$projectId'
@@ -149,11 +182,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/auth'
+    | '/explore'
     | '/admin/storage'
     | '/api/chat'
     | '/api/enhancer'
     | '/api/models'
     | '/chat/$id'
+    | '/project/$projectId'
+    | '/u/$username'
     | '/chat/'
     | '/api/admin/storage'
     | '/api/public/cloud/$projectId'
@@ -163,11 +199,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  ExploreRoute: typeof ExploreRoute
   AdminStorageRoute: typeof AdminStorageRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiEnhancerRoute: typeof ApiEnhancerRoute
   ApiModelsRoute: typeof ApiModelsRoute
   ChatIdRoute: typeof ChatIdRoute
+  ProjectProjectIdRoute: typeof ProjectProjectIdRoute
+  UUsernameRoute: typeof UUsernameRoute
   ChatIndexRoute: typeof ChatIndexRoute
   ApiAdminStorageRoute: typeof ApiAdminStorageRoute
   ApiPublicCloudProjectIdRoute: typeof ApiPublicCloudProjectIdRoute
@@ -188,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/storage': {
@@ -232,6 +278,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/project/$projectId': {
+      id: '/project/$projectId'
+      path: '/project/$projectId'
+      fullPath: '/project/$projectId'
+      preLoaderRoute: typeof ProjectProjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/u/$username': {
+      id: '/u/$username'
+      path: '/u/$username'
+      fullPath: '/u/$username'
+      preLoaderRoute: typeof UUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/storage': {
       id: '/api/admin/storage'
       path: '/api/admin/storage'
@@ -259,11 +319,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  ExploreRoute: ExploreRoute,
   AdminStorageRoute: AdminStorageRoute,
   ApiChatRoute: ApiChatRoute,
   ApiEnhancerRoute: ApiEnhancerRoute,
   ApiModelsRoute: ApiModelsRoute,
   ChatIdRoute: ChatIdRoute,
+  ProjectProjectIdRoute: ProjectProjectIdRoute,
+  UUsernameRoute: UUsernameRoute,
   ChatIndexRoute: ChatIndexRoute,
   ApiAdminStorageRoute: ApiAdminStorageRoute,
   ApiPublicCloudProjectIdRoute: ApiPublicCloudProjectIdRoute,

@@ -10,6 +10,7 @@ import {
   ListChecks,
   Sparkles,
   TerminalSquare,
+  Users,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import type { ExecutionMode, ProviderId } from "@/lib/types";
@@ -171,8 +172,14 @@ function Index() {
             <a href="#how" className="transition-colors hover:text-foreground">
               How it works
             </a>
+            <Link to="/explore" search={{ q: "" }} className="transition-colors hover:text-foreground">
+              Community
+            </Link>
           </nav>
           <div className="flex items-center gap-2">
+            <Link to="/explore" search={{ q: "" }} aria-label="Explore community" className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground md:hidden">
+              <Users className="size-4" />
+            </Link>
             {user ? (
               <Link
                 to="/chat"

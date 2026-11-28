@@ -477,54 +477,63 @@ export type Database = {
       projects: {
         Row: {
           created_at: string
+          description: string
           id: string
           last_active_at: string
           last_stopped_at: string | null
           migration_status: string
           name: string
           owner_id: string
+          published_at: string | null
           sandbox_id: string | null
           sandbox_status: string
           storage_backend: string
           total_bytes: number
           total_files: number
           updated_at: string
+          visibility: string
           volume_id: string | null
           volume_name: string
           volume_subpath: string
         }
         Insert: {
           created_at?: string
+          description?: string
           id: string
           last_active_at?: string
           last_stopped_at?: string | null
           migration_status?: string
           name?: string
           owner_id: string
+          published_at?: string | null
           sandbox_id?: string | null
           sandbox_status?: string
           storage_backend?: string
           total_bytes?: number
           total_files?: number
           updated_at?: string
+          visibility?: string
           volume_id?: string | null
           volume_name?: string
           volume_subpath?: string
         }
         Update: {
           created_at?: string
+          description?: string
           id?: string
           last_active_at?: string
           last_stopped_at?: string | null
           migration_status?: string
           name?: string
           owner_id?: string
+          published_at?: string | null
           sandbox_id?: string | null
           sandbox_status?: string
           storage_backend?: string
           total_bytes?: number
           total_files?: number
           updated_at?: string
+          visibility?: string
           volume_id?: string | null
           volume_name?: string
           volume_subpath?: string
@@ -696,12 +705,85 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_public_profile: {
+        Args: { p_username: string }
+        Returns: {
+          bio: string
+          cover_url: string
+          created_at: string
+          display_name: string
+          github_username: string
+          id: string
+          job_title: string
+          location: string
+          photo_url: string
+          public_projects: number
+          skills_tags: string[]
+          username: string
+          website: string
+        }[]
+      }
+      get_public_project: {
+        Args: { p_project_id: string }
+        Returns: {
+          description: string
+          id: string
+          name: string
+          owner_display_name: string
+          owner_id: string
+          owner_photo_url: string
+          owner_username: string
+          published_at: string
+          total_bytes: number
+          total_files: number
+          updated_at: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      list_public_project_files: {
+        Args: { p_project_id: string }
+        Returns: {
+          content: string
+          mime_type: string
+          relative_path: string
+          size_bytes: number
+        }[]
+      }
+      list_public_projects: {
+        Args: { p_owner_id: string }
+        Returns: {
+          description: string
+          id: string
+          name: string
+          published_at: string
+          total_bytes: number
+          total_files: number
+          updated_at: string
+        }[]
+      }
+      search_public_profiles: {
+        Args: { p_limit?: number; p_query?: string }
+        Returns: {
+          bio: string
+          cover_url: string
+          created_at: string
+          display_name: string
+          github_username: string
+          id: string
+          job_title: string
+          location: string
+          photo_url: string
+          public_projects: number
+          skills_tags: string[]
+          username: string
+          website: string
+        }[]
       }
     }
     Enums: {

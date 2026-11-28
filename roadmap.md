@@ -1,4 +1,9 @@
 # Whiterchat upgrade
+- [x] Community: search public user profiles without exposing private account fields.
+- [x] Public profile pages with safe profile details and public project counts.
+- [x] Per-project privacy controls; private by default, public only when the owner publishes.
+- [x] Read-only public project pages with a live preview and source files.
+- [x] Verify search, profile, privacy and public project flows in the browser.
 - [x] Replace inline Build/Plan/Design controls with a current-mode dropdown and verify selection.
 - [x] Import project from GitHub and create database tables on the connected Supabase.
 - [x] Connect Daytona, generate the project-key encryption secret, delete old stopped sandboxes.

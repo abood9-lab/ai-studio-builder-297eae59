@@ -18,6 +18,7 @@ import {
   Sun,
   Trash2,
   User as UserIcon,
+  Users,
 } from "lucide-react";
 import { confirmDialog, promptDialog } from "@/components/AppDialogs";
 import { toast } from "sonner";
@@ -922,6 +923,13 @@ export function ChatWorkspace({
               )}
             </div>
             <div className="space-y-0.5 border-t border-border p-3">
+              <Link
+                to="/explore"
+                search={{ q: "" }}
+                className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium hover:bg-secondary"
+              >
+                <Users className="size-3.5 text-primary" /> Explore community
+              </Link>
               {isAdmin && (
                 <Link
                   to="/admin/storage"
@@ -982,6 +990,9 @@ export function ChatWorkspace({
             )}
           </div>
           <div className="flex items-center gap-1">
+            <Link to="/explore" search={{ q: "" }} className={headerButton} title="Explore community" aria-label="Explore community">
+              <Users className="size-4" />
+            </Link>
             <button
               type="button"
               className={headerButton}
