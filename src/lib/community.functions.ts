@@ -56,6 +56,34 @@ export const getCommunityProfile = createServerFn({ method: "GET" })
     return { profile, projects: projects ?? [] };
   });
 
+export type CommunityPostRow = Database["public"]["Functions"]["list_community_posts"]["Returns"][number];
+export type CommunityPost = CommunityPostRow & { media_url: string | null };
+export type CommunityComment = Database["public"]["Functions"]["list_community_comments"]["Returns"][number];
+
+export const getCommunityFeed = createServerFn({ method: "GET" })
+  .inputValidator((input: { kind?: "post" | "reel"; postId?: string }) => ({
+    ...(input.kind ? { kind: z.enum(["post", "reel"]).parse(input.kind) } : {}),
+    ...(input.postId ? { postId: z.string().uuid().parse(input.postId) } : {}),
+  }))
+  .handler(async ({ data }): Promise<CommunityPost[]> => {
+    const client = createPublicClient();
+    const { data: rows, error } = await client.rpc("list_community_posts", {
+      p_limit: 50,
+      ...(data.kind ? { p_kind: data.kind } : {}),
+      ...(data.postId ? { p_post_id: data.postId } : {}),
+    });
+    if (error) throw new Error("Could not load the community feed");
+
+    return Promise.all((rows ?? []).map(async ({ media_path: mediaPath, ...row }) => {
+      if (!mediaPath) return { ...row, media_url: null };
+      const { data: signed, error: signedError } = await client.storage
+        .from("community-media")
+        .createSignedUrl(mediaPath, 60 * 60);
+      if (signedError) return { ...row, media_url: null };
+      return { ...row, media_url: signed.signedUrl };
+    }));
+  });
+
 export const getCommunityProject = createServerFn({ method: "GET" })
   .inputValidator((input: { projectId: string }) => ({
     projectId: z.string().trim().min(1).max(150).parse(input.projectId),

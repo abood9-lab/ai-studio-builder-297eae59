@@ -8,6 +8,7 @@ import {
   Eye,
   KeyRound,
   ListChecks,
+  Newspaper,
   Sparkles,
   TerminalSquare,
   Users,
@@ -172,13 +173,16 @@ function Index() {
             <a href="#how" className="transition-colors hover:text-foreground">
               How it works
             </a>
-            <Link to="/explore" search={{ q: "" }} className="transition-colors hover:text-foreground">
+            <Link to="/community" search={{ tab: "posts" }} className="transition-colors hover:text-foreground">
               Community
+            </Link>
+            <Link to="/explore" search={{ q: "" }} className="transition-colors hover:text-foreground">
+              Builders
             </Link>
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/explore" search={{ q: "" }} aria-label="Explore community" className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground md:hidden">
-              <Users className="size-4" />
+            <Link to="/community" search={{ tab: "posts" }} aria-label="Open community feed" className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground md:hidden">
+              <Newspaper className="size-4" />
             </Link>
             {user ? (
               <Link

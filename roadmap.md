@@ -1,4 +1,7 @@
 # Whiterchat upgrade
+- [ ] Community feed: publish public text/image posts and vertical video reels.
+- [ ] Community interactions: likes, comments, sharing, and owner-only deletion.
+- [ ] Verify posting, media upload, reels playback, interactions, and signed-out access.
 - [x] Community: search public user profiles without exposing private account fields.
 - [x] Public profile pages with safe profile details and public project counts.
 - [x] Per-project privacy controls; private by default, public only when the owner publishes.
