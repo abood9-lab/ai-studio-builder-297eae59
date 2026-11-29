@@ -75,12 +75,12 @@ export const getCommunityFeed = createServerFn({ method: "GET" })
     if (error) throw new Error("Could not load the community feed");
 
     return Promise.all((rows ?? []).map(async ({ media_path: mediaPath, ...row }) => {
-      if (!mediaPath) return { ...row, media_url: null };
+      if (!mediaPath) return { ...row, media_path: mediaPath, media_url: null };
       const { data: signed, error: signedError } = await client.storage
         .from("community-media")
         .createSignedUrl(mediaPath, 60 * 60);
-      if (signedError) return { ...row, media_url: null };
-      return { ...row, media_url: signed.signedUrl };
+      if (signedError) return { ...row, media_path: mediaPath, media_url: null };
+      return { ...row, media_path: mediaPath, media_url: signed.signedUrl };
     }));
   });
 
